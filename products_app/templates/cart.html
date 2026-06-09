@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина — GameStore{% endblock %}
+
+{% block content %}
+<h2>Корзина</h2>
+<p>Ваша корзина пуста.</p>
+<p>Перейдите в раздел <a class="link" href="{% url 'all_products' %}">Все товары</a>, чтобы добавить игры.</p>
+{% endblock %}

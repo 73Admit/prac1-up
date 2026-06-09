@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GameStore{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; color: #333; }
+        header { background-color: #fff; border-bottom: 2px solid #ddd; padding: 15px 40px; display: flex; align-items: center; gap: 30px; }
+        header .logo { font-size: 20px; font-weight: bold; color: #333; text-decoration: none; }
+        nav { display: flex; align-items: center; gap: 5px; }
+        nav > a { color: #333; text-decoration: none; padding: 7px 12px; border-radius: 4px; }
+        nav > a:hover { background-color: #f0f0f0; }
+        .dropdown { position: relative; }
+        .dropdown > a { color: #333; text-decoration: none; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
+        .dropdown > a::after { content: ' ▾'; font-size: 11px; }
+        .dropdown > a:hover { background-color: #f0f0f0; }
+        .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background-color: #fff; border: 1px solid #ddd; border-radius: 4px; min-width: 160px; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .dropdown-menu a { display: block; padding: 9px 15px; color: #333; text-decoration: none; }
+        .dropdown-menu a:hover { background-color: #f0f0f0; }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .card { background-color: #fff; border-radius: 6px; padding: 30px; border: 1px solid #ddd; }
+        h2 { margin-bottom: 15px; font-size: 22px; }
+        p { color: #555; margin-bottom: 10px; font-size: 15px; }
+        a.link { color: #333; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="{% url 'home' %}" class="logo">GameStore</a>
+    <nav>
+        <a href="{% url 'home' %}">Главная</a>
+        <div class="dropdown">
+            <a href="#">О компании</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'contacts' %}">Контакты</a>
+                <a href="{% url 'how_to_find' %}">Как нас найти</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#">Товары</a>
+            <div class="dropdown-menu">
+                <a href="{% url 'categories' %}">Категории</a>
+                <a href="{% url 'all_products' %}">Все товары</a>
+            </div>
+        </div>
+        <a href="{% url 'cart' %}">Корзина</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>
